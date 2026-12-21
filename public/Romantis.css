@@ -45,9 +45,66 @@ h2 {
 }
 
 .camera-stage {
-    border: 8px solid #fff5f0;
+    position: relative;
+    border: 6px solid #fff5f0;
     border-radius: 18px;
+    box-shadow: 0 12px 36px rgba(0, 0, 0, 0.45), inset 0 0 24px rgba(0, 0, 0, 0.35);
+    overflow: hidden;
 }
+
+.viewfinder-hud {
+    position: absolute;
+    top: 12px;
+    left: 14px;
+    right: 14px;
+    z-index: 4;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    pointer-events: none;
+    font-family: 'Space Mono', monospace;
+    font-size: 0.72rem;
+    letter-spacing: 0.08em;
+    color: rgba(255, 255, 255, 0.9);
+    text-shadow: 0 1px 4px rgba(0, 0, 0, 0.7);
+}
+
+.rec-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #ff3b5c;
+    box-shadow: 0 0 8px #ff3b5c;
+    animation: recPulse 1.4s infinite ease-in-out;
+}
+
+@keyframes recPulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.35; transform: scale(0.85); }
+}
+
+.hud-res {
+    margin-left: auto;
+    background: rgba(0, 0, 0, 0.45);
+    padding: 2px 8px;
+    border-radius: 6px;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+}
+
+.vf-corner {
+    position: absolute;
+    width: 18px;
+    height: 18px;
+    z-index: 4;
+    pointer-events: none;
+    border-color: rgba(255, 255, 255, 0.65);
+    border-style: solid;
+}
+
+.vf-tl { top: 36px; left: 14px; border-width: 2px 0 0 2px; border-radius: 3px 0 0 0; }
+.vf-tr { top: 36px; right: 14px; border-width: 2px 2px 0 0; border-radius: 0 3px 0 0; }
+.vf-bl { bottom: 14px; left: 14px; border-width: 0 0 2px 2px; border-radius: 0 0 0 3px; }
+.vf-br { bottom: 14px; right: 14px; border-width: 0 2px 2px 0; border-radius: 0 0 3px 0; }
 
 .btn,
 .chip {
@@ -70,7 +127,21 @@ h2 {
 #stripCanvas {
     width: auto;
     max-width: 100%;
-    max-height: 560px;
+    max-height: 600px;
+    border-radius: 10px;
+    box-shadow: 0 18px 45px rgba(0, 0, 0, 0.5);
+    transition: transform 0.25s ease;
+}
+
+#stripCanvas:hover {
+    transform: translateY(-2px);
+}
+
+.chip.active {
+    background: var(--accent);
+    color: #fff;
+    border-color: transparent;
+    box-shadow: 0 4px 14px rgba(217, 51, 106, 0.35);
 }
 
 .swatch-row {

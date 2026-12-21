@@ -11,11 +11,7 @@
     href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap"
     rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
-  <!-- di dalam <head>, setelah style.css -->
-  <link rel="stylesheet" href="romantis.css" />
-
-  <!-- sebelum </body>, setelah app.js -->
-  <script src="romantis.js"></script>
+  <link rel="stylesheet" href="Romantis.css" />
 </head>
 
 <body>
@@ -67,6 +63,15 @@
       <!-- Left: Camera & Controls -->
       <section class="card booth-section">
         <div class="camera-stage" id="cameraStage">
+          <div class="viewfinder-hud">
+            <span class="rec-dot"></span>
+            <span class="rec-text">LIVE BOOTH</span>
+            <span class="hud-res">HD 4:3</span>
+          </div>
+          <div class="vf-corner vf-tl"></div>
+          <div class="vf-corner vf-tr"></div>
+          <div class="vf-corner vf-bl"></div>
+          <div class="vf-corner vf-br"></div>
           <div class="video-grid" id="videoGrid">
             <div class="video-wrapper">
               <video id="localVideo" autoplay playsinline muted></video>
@@ -90,8 +95,10 @@
           <div class="control-group">
             <label>Jumlah Pose</label>
             <select id="selectPoses">
+              <option value="2">2 Pose</option>
               <option value="3">3 Pose</option>
               <option value="4" selected>4 Pose</option>
+              <option value="6">6 Pose</option>
             </select>
           </div>
           <div class="control-group">
@@ -179,6 +186,7 @@
 
   <script src="/socket.io/socket.io.js"></script>
   <script src="app.js"></script>
+  <script src="Romantis.js"></script>
 </body>
 
 </html>

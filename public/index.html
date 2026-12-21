@@ -1,14 +1,23 @@
 <!DOCTYPE html>
 <html lang="id">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>PotoBox — Online & Local Photobooth</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap"
+    rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
+  <!-- di dalam <head>, setelah style.css -->
+  <link rel="stylesheet" href="romantis.css" />
+
+  <!-- sebelum </body>, setelah app.js -->
+  <script src="romantis.js"></script>
 </head>
+
 <body>
   <div class="bg-glow"></div>
 
@@ -124,11 +133,16 @@
             <div class="tool-block">
               <label>Warna Frame</label>
               <div class="swatch-row" id="frameSwatches">
-                <button class="swatch active" data-frame="white" style="background:#ffffff;color:#111" title="Classic White"></button>
-                <button class="swatch" data-frame="black" style="background:#18181b;color:#fff" title="Retro Black"></button>
-                <button class="swatch" data-frame="pink" style="background:#ffd6e0;color:#111" title="Pastel Pink"></button>
-                <button class="swatch" data-frame="cream" style="background:#f5ebe0;color:#111" title="Vintage Cream"></button>
-                <button class="swatch" data-frame="sky" style="background:#d8e2dc;color:#111" title="Soft Sage"></button>
+                <button class="swatch active" data-frame="white" style="background:#ffffff;color:#111"
+                  title="Classic White"></button>
+                <button class="swatch" data-frame="black" style="background:#18181b;color:#fff"
+                  title="Retro Black"></button>
+                <button class="swatch" data-frame="pink" style="background:#ffd6e0;color:#111"
+                  title="Pastel Pink"></button>
+                <button class="swatch" data-frame="cream" style="background:#f5ebe0;color:#111"
+                  title="Vintage Cream"></button>
+                <button class="swatch" data-frame="sky" style="background:#d8e2dc;color:#111"
+                  title="Soft Sage"></button>
               </div>
             </div>
 
@@ -166,4 +180,5 @@
   <script src="/socket.io/socket.io.js"></script>
   <script src="app.js"></script>
 </body>
+
 </html>
